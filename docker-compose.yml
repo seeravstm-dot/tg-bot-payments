@@ -1,0 +1,29 @@
+# docker compose up
+#
+# Runs the lifecycle demo: trial, purchase, a success delivered four times, a
+# notification with a tampered amount, a late cancellation, an early renewal.
+# No Telegram token and no payment account needed.
+#
+# To run the actual bot, fill .env and use the `bot` profile:
+#   docker compose --profile bot up
+
+services:
+  demo:
+    build: .
+    command: ["python", "-m", "demo.flow"]
+
+  bot:
+    build: .
+    profiles: ["bot"]
+    command: ["python", "-m", "bot.main"]
+    env_file: .env
+    ports:
+      # The provider posts notifications here. In production this sits behind
+      # nginx with TLS, and TRUSTED_PROXIES must name nginx's network.
+      - "8080:8080"
+    volumes:
+      - bot-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  bot-data:
