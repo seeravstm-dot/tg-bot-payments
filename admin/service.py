@@ -203,7 +203,10 @@ class AdminService:
 
         with self.db.transaction() as conn:
             expires_at = self.access.grant(conn, user_id, plan, "admin_grant", now=now)
-            self._log(conn, actor_tg_id, "grant", str(tg_id), {"plan": plan_code, "reason": reason})
+            self._log(
+                conn, actor_tg_id, "grant", str(tg_id),
+                {"plan": plan_code, "reason": reason},
+            )
 
         if expires_at is None:
             return f"Granted {plan.credits} credit(s) of {plan.title} to {tg_id}."

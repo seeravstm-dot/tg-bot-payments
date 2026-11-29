@@ -62,7 +62,9 @@ class PaymentProvider(Protocol):
         return_url: str,
     ) -> CreatedPayment: ...
 
-    def authenticate(self, *, raw_body: bytes, signature: str | None, source_ip: str | None) -> None:
+    def authenticate(
+        self, *, raw_body: bytes, signature: str | None, source_ip: str | None
+    ) -> None:
         """Raise :class:`SignatureError` if the notification is not genuine."""
         ...
 
@@ -154,7 +156,9 @@ class FakeProvider:
         """Produce the header a genuine notification would carry."""
         return hmac.new(self.secret.encode(), raw_body, hashlib.sha256).hexdigest()
 
-    def notification(self, payment_id: str, event: str, amount: int, currency: str = "RUB") -> bytes:
+    def notification(
+        self, payment_id: str, event: str, amount: int, currency: str = "RUB"
+    ) -> bytes:
         """Build a provider-shaped notification body."""
         return json.dumps(
             {

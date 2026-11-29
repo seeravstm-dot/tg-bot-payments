@@ -160,7 +160,9 @@ def test_a_stale_event_is_told_apart_from_a_retry(deliver, paid_payment):
     assert stale.outcome == "ignored"
 
 
-def test_cancellation_before_success_blocks_the_success(deliver, paid_payment, access, user_id):
+def test_cancellation_before_success_blocks_the_success(
+    deliver, paid_payment, access, user_id
+):
     """Once canceled, a later success for the same payment is not applied.
 
     A payment that reached a terminal state is finished. If the provider
@@ -219,7 +221,13 @@ def test_amount_is_compared_in_minor_units(deliver, paid_payment):
 
 @pytest.mark.parametrize(
     ("value", "expected_minor"),
-    [("499.00", 49_900), ("499", 49_900), ("499.5", 49_950), ("0.01", 1), ("1234.56", 123_456)],
+    [
+        ("499.00", 49_900),
+        ("499", 49_900),
+        ("499.5", 49_950),
+        ("0.01", 1),
+        ("1234.56", 123_456),
+    ],
 )
 def test_minor_unit_parsing(value: str, expected_minor: int) -> None:
     from payments.webhook import _to_minor_units
@@ -275,7 +283,14 @@ def test_unknown_event_type_is_ignored(deliver, paid_payment, access, user_id):
 
 @pytest.mark.parametrize(
     "body",
-    [b"", b"not json", b"{}", b'{"event": "payment.succeeded"}', b'{"object": {"id": "x"}}', b"[]"],
+    [
+        b"",
+        b"not json",
+        b"{}",
+        b'{"event": "payment.succeeded"}',
+        b'{"object": {"id": "x"}}',
+        b"[]",
+    ],
 )
 def test_malformed_payloads_are_rejected_without_raising(webhooks, provider, body: bytes):
     result = webhooks.process(raw_body=body, signature=provider.sign(body))
@@ -295,7 +310,9 @@ class ExplodingAccess(AccessService):
         raise RuntimeError("process killed mid-grant")
 
 
-def test_a_crash_mid_grant_leaves_nothing_behind(db: Database, provider: FakeProvider, clock: FakeClock):
+def test_a_crash_mid_grant_leaves_nothing_behind(
+    db: Database, provider: FakeProvider, clock: FakeClock
+):
     """The whole reason grant() takes a connection.
 
     If the event row committed separately from the grant, this crash would
@@ -339,9 +356,8 @@ def test_idempotency_key_is_unique_in_the_schema(db: Database):
             "VALUES ('k', 'e', 'applied', 0)"
         )
 
-    with pytest.raises(sqlite3.IntegrityError):
-        with db.transaction() as conn:
-            conn.execute(
-                "INSERT INTO webhook_events (idempotency_key, event, outcome, received_at) "
-                "VALUES ('k', 'e', 'applied', 1)"
-            )
+    with pytest.raises(sqlite3.IntegrityError), db.transaction() as conn:
+        conn.execute(
+            "INSERT INTO webhook_events (idempotency_key, event, outcome, received_at) "
+            "VALUES ('k', 'e', 'applied', 1)"
+        )

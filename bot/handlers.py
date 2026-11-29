@@ -16,10 +16,10 @@ import logging
 from aiogram import F, Router
 from aiogram.filters import Command, CommandObject
 from aiogram.types import (
+    CallbackQuery,
     InlineKeyboardButton,
     InlineKeyboardMarkup,
     Message,
-    CallbackQuery,
 )
 
 from access.plans import PURCHASABLE, plan_by_code

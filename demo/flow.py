@@ -103,7 +103,8 @@ def main() -> None:
     for attempt in range(2, 5):
         result = webhooks.process(raw_body=body, signature=provider.sign(body))
         show(f"delivery #{attempt}:", result.outcome)
-    show("expiry moved?", "no" if access.state(user_id).active_until == first_expiry else "YES - BUG")
+    unchanged = access.state(user_id).active_until == first_expiry
+    show("expiry moved?", "no" if unchanged else "YES - BUG")
 
     step("6. A notification with an unsigned body, and one with a wrong amount")
     show("no signature:", webhooks.process(raw_body=body, signature=None).outcome)

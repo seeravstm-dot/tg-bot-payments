@@ -1,5 +1,9 @@
 # tg-bot-payments
 
+[![tests](https://github.com/seeravstm-dot/tg-bot-payments/actions/workflows/ci.yml/badge.svg)](https://github.com/seeravstm-dot/tg-bot-payments/actions/workflows/ci.yml)
+![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
+![tests count](https://img.shields.io/badge/tests-136-brightgreen)
+
 A Telegram subscription bot: plans, a trial, one-off purchases, an owner admin
 surface — and a payment webhook that survives being delivered four times.
 

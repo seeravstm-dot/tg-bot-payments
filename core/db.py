@@ -18,8 +18,9 @@ Two schema decisions worth defending:
 from __future__ import annotations
 
 import sqlite3
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 __all__ = ["Database", "SCHEMA"]
 
